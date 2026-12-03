@@ -186,3 +186,30 @@ def register_event(session : SessionDep, id : int, new_user : user):
     session.refresh(new_registration)
 
     return new_registration
+
+#DELETE/events
+"""elimina tutti gli eventi presenti nel database"""
+@router.delete("")
+def delete_events(session : SessionDep):
+
+    #recupero tutti gli elementi
+    query = select(Event)
+    events = session.exec(query).all()
+
+    for event  in events:
+        session.delete(event)
+
+    session.commit()
+
+
+#DELETE/events/{id}
+"""elimina un determinato evento, id recuperato in automatico"""
+@router.delete("/{id}")
+def delete_event_id(session : SessionDep, id : int):
+
+    #recupero tutti gli elementi
+    query = select(Event).where(Event.id == id)
+    event = session.exec(query).first()
+
+    session.delete(event)
+    session.commit()

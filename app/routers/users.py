@@ -61,3 +61,29 @@ def get_username(session : SessionDep, username : str):
 
     return user_db
 
+#DELETE/users
+"""elimina tutti gli utenti presenti nel database"""
+@router.delete("")
+def delete_users(session : SessionDep):
+
+    #recupero tutti gli elementi
+    query = select(User)
+    users = session.exec(query).all()
+
+    for user  in users:
+        session.delete(user)
+
+    session.commit()
+
+
+#DELETE/users/{username}
+"""elimina solamente l'utente selezionato """
+@router.delete("/{username}")
+def delete_username(session : SessionDep, username: str):
+
+    #recupero tutti gli elementi
+    query = select(User).where(User.username == username)
+    user = session.exec(query).first()
+
+    session.delete(user)
+    session.commit()
