@@ -20,6 +20,7 @@ from app.data.db import init_database
 
 from app.routers import events
 from app.routers import users
+from app.routers import registrations
 
 
 @asynccontextmanager
@@ -39,6 +40,7 @@ app.mount(
 app.include_router(frontend.router)
 app.include_router(events.router)
 app.include_router(users.router)
+app.include_router(registrations.router)
 
 
 if __name__ == "__main__":
