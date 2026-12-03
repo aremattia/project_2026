@@ -16,3 +16,6 @@ class user(SQLModel):
 #questa classe rappresenterà la tabella del db
 class User(user, table = True):
     username : str = Field(primary_key=True) #chiave primaria
+
+class NewUser(user):
+    pass
