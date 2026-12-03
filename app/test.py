@@ -20,17 +20,19 @@ BASE_URL = "http://127.0.0.1:8000"
 # Test data
 # ---------------------------------------------------------------------------
 
+
+#Ho modificato le date per effettuare una corretta verifica
 EVENT = {
     "title": "Test Event",
     "description": "A test description",
-    "date": "2025-06-01T10:00:00",
+    "date": "2027-06-01T10:00:00",
     "location": "Test Location",
 }
 
 EVENT_UPDATED = {
     "title": "Updated Event",
     "description": "Updated description",
-    "date": "2025-07-01T12:00:00",
+    "date": "2026-07-01T12:00:00",
     "location": "Updated Location",
 }
 

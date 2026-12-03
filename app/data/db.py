@@ -7,6 +7,10 @@ from app.config import config
 # TODO: remember to import all the DB models here
 from app.models.registration import Registration  # NOQA
 
+#importo le due classi create
+from app.models.user import User
+from app.models.event import Event
+
 
 sqlite_file_name = config.root_dir / "data/database.db"
 sqlite_url = f"sqlite:///{sqlite_file_name}"
