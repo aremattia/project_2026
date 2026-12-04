@@ -18,6 +18,7 @@ from fastapi.staticfiles import StaticFiles
 from contextlib import asynccontextmanager
 from app.data.db import init_database
 
+#importo i routers per gli eventi, utenti e registrazioni
 from app.routers import events
 from app.routers import users
 from app.routers import registrations
@@ -37,6 +38,8 @@ app.mount(
     StaticFiles(directory=config.root_dir / "static"),
     name="static"
 )
+
+#Registrazione dei router per il funzionamento delle API
 app.include_router(frontend.router)
 app.include_router(events.router)
 app.include_router(users.router)

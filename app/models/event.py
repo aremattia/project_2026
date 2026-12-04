@@ -1,22 +1,15 @@
 from sqlmodel import SQLModel, Field
 from datetime import datetime
 
-"""EVENT = {
-    "title": "Test Event",
-    "description": "A test description",
-    "date": "2025-06-01T10:00:00",
-    "location": "Test Location",
-}"""
-
-#definisco la classe per la validazione dei dati
-#non inserisco id perche deve essere implementato in automatico non deve essere richiesto
+#classe per la definzione degli eventi, inserisco tutti gli attributi
+#eccetto id, che sarà implementato in seguito in modo automatico
 class event(SQLModel):
     title : str
     description : str
     date : datetime
     location : str
 
-#definisco la classe collegata al db
+#definisco la classe rappresentate la tabella nel db
 class Event(event, table=True):
     id : int | None = Field(default=None, primary_key=True)
     #la combianzione di int, default, primary permette l'implementazione automatica e univoca.

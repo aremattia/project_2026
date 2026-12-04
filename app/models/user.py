@@ -1,13 +1,6 @@
-from sqlmodel import SQLModel, Field #Field specifica le proprietà dei campi del  database
+from sqlmodel import SQLModel, Field #Field specifica le proprietà dei campi del  database"
 
-"""USER = {
-    "username": "testuser",
-    "name": "Test User",
-    "email": "testuser@example.com",
-}"""
-
-#definiscouna classe contenente gli attirbuti che non sarà però collegata la database
-#verrà in seguito utilizzata per la validazione dei dati
+#creo una classe con la specifica di tutti gli attributi per gli utenti
 class user(SQLModel):
     username : str
     name : str
@@ -17,5 +10,6 @@ class user(SQLModel):
 class User(user, table = True):
     username : str = Field(primary_key=True) #chiave primaria
 
+#classe per la creazione di un nuovo utente
 class NewUser(user):
     pass
