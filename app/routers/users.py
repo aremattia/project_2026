@@ -23,6 +23,7 @@ def get_users(session : SessionDep):
 """registrazione di un nuovo evento"""
 """la validazione dei dati avviene in automatico con NewUser"""
 """VINCOLO -> nessun campo può essere vuoto"""
+"""VINCOLO -> l'email deve univoca"""
 """verifico che non ci sia un utente con lo stesso username"""
 @router.post("")
 def post_users(session : SessionDep, user : NewUser):
@@ -44,6 +45,17 @@ def post_users(session : SessionDep, user : NewUser):
         raise HTTPException(
             status_code = 409,
             detail = " username non valido "
+        )
+
+    #verifico che l'email non sia già assocciata ad un'utente
+    query = select(User).where( User.email == user.email )
+    user_db = session.exec(query).first()
+
+    #se è già presente interrompo l'esecuzione
+    if user_db is not None:
+        raise HTTPException(
+            status_code = 409,
+            detail = " email non valida "
         )
 
     #se non è presente effettuo la registrazione
