@@ -1,11 +1,8 @@
-from fastapi import APIRouter, HTTPException
-from sqlmodel import select #importo i metodi per le query
-from app.data.db import SessionDep #importo la sessione collegata al databse
+from fastapi import APIRouter
+from sqlmodel import select
+from app.data.db import SessionDep
 
 from app.models.registration import Registration
-
-from app.models.user import User
-from app.models.event import Event
 
 router = APIRouter(
     prefix="/registration",
@@ -13,7 +10,7 @@ router = APIRouter(
 )
 
 #GET/registration
-"""restituisce tuttile registrazioni"""
+"""restituisce tutti le registrazioni"""
 @router.get("")
 def get_registration(session : SessionDep):
 
